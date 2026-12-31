@@ -49,6 +49,8 @@ const NotFoundPage = React.lazy(() =>
   import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
 );
 
+const Loading = () => <div>Loading...</div>;
+
 export default function App() {
   return (
     <BrowserRouter>
