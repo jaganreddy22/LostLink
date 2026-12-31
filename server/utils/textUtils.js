@@ -35,10 +35,10 @@ const stemToken = (token) => {
   return token;
 };
 
-const tokenize = (text = '', { removeStopWords = true } = {}) => {
+const tokenize = (text = '', { removeStopWords = true, keepSingleChar = false } = {}) => {
   const normalized = normalizeText(text);
   if (!normalized) return [];
-  const rawTokens = normalized.split(' ').filter((t) => t.length > 1);
+  const rawTokens = normalized.split(' ').filter((t) => keepSingleChar ? t.length >= 1 : t.length > 1);
   const filtered = removeStopWords ? rawTokens.filter((t) => !STOP_WORDS.has(t)) : rawTokens;
   return [...new Set(filtered.map(stemToken))];
 };

@@ -78,6 +78,45 @@ test('calculateMatchScore gives low score for unrelated items far apart', () => 
   assert.ok(result.differences.length >= 2);
 });
 
+test('location scoring distinguishes single-character building letters', () => {
+  const lost = {
+    _id: 'a1',
+    title: 'Student ID Card',
+    description: 'Student ID card with blue lanyard.',
+    category: 'Documents',
+    type: 'lost',
+    location: 'Building A Room 101',
+    date: new Date('2026-12-20'),
+    status: 'active',
+  };
+
+  const foundDifferentBuilding = {
+    _id: 'a2',
+    title: 'Student ID Card',
+    description: 'Student ID card with blue lanyard.',
+    category: 'Documents',
+    type: 'found',
+    location: 'Building B Room 101',
+    date: new Date('2026-12-20'),
+    status: 'active',
+  };
+
+  const differentResult = calculateMatchScore(lost, foundDifferentBuilding);
+  assert.ok(
+    differentResult.breakdown.location.score < 16,
+    `Expected location score < 16 for different buildings, got ${differentResult.breakdown.location.score}`
+  );
+
+  const foundSameBuilding = {
+    ...foundDifferentBuilding,
+    _id: 'a3',
+    location: 'Building A Room 101',
+  };
+
+  const sameResult = calculateMatchScore(lost, foundSameBuilding);
+  assert.equal(sameResult.breakdown.location.score, 20);
+});
+
 test('findPotentialMatches filters out same-type, self, and removed reports and sorts descending', () => {
   const source = {
     _id: 'src',

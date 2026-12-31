@@ -15,7 +15,7 @@ const LOCATION_STOP_WORDS = new Set([
 ]);
 
 const tokenizeLocation = (location = '') =>
-  tokenize(location, { removeStopWords: false }).filter((t) => !LOCATION_STOP_WORDS.has(t));
+  tokenize(location, { removeStopWords: false, keepSingleChar: true }).filter((t) => !LOCATION_STOP_WORDS.has(t));
 
 const areCategoriesRelated = (catA, catB) =>
   RELATED_CATEGORY_GROUPS.some((group) => group.includes(catA) && group.includes(catB));
